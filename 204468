@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>স্বাগতম! এড দেখুন এবং পয়েন্ট অর্জন করুন</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- Monetag SDK snippet (your provided zone) -->
+  <script src='//libtl.com/sdk.js' data-zone='9715383' data-sdk='show_9715383'></script>
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; margin: 0; background: #0b0f19; color: #e9eef6; }
+    .wrap { max-width: 520px; margin: 0 auto; padding: 16px; }
+    .card { background: #11182a; border-radius: 16px; padding: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+    h1 { font-size: 18px; margin: 0 0 8px 0; }
+    .muted { color: #8ea0be; font-size: 14px; }
+    .row { display: flex; gap: 8px; margin-top: 12px; }
+    button { flex: 1; padding: 12px; border: 0; border-radius: 12px; font-weight: 600; cursor: pointer; }
+    .primary { background: #4f46e5; color: white; }
+    .secondary { background: #1f2937; color: #e5e7eb; }
+    .note { margin-top: 8px; font-size: 13px; color: #9fb3d9; }
+    .label { font-size: 13px; margin-top: 16px; color: #9fb3d9; }
+    select, input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid #243041; background:#0f172a; color:#e9eef6; }
+    .success { color: #34d399; }
+    .danger { color: #f87171; }
+    .center { text-align: center; }
+    .adbox { margin-top: 12px; border: 1px dashed #334155; border-radius: 12px; padding: 10px; }
+    a { color: #60a5fa; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>স্বাগতম! এড দেখুন এবং পয়েন্ট অর্জন করুন</h1>
+      <div class="muted">প্রতি এড দেখার পর ক্লেইম বাটন চাপুন।</div>
+
+      <div class="row">
+        <button id="showAd" class="secondary">Show Ad</button>
+        <button id="claim" class="primary">claim now</button>
+      </div>
+
+      <div class="label">বর্তমান পয়েন্ট</div>
+      <div id="points" class="card center" style="padding:12px; margin-top:8px;">—</div>
+
+      <div class="adbox">
+        <div class="muted">Ad Zone</div>
+        <div id="ad-container"></div>
+      </div>
+
+      <div class="label">Withdraw</div>
+      <select id="method">
+        <option value="bkash">BKASH</option>
+        <option value="nagad">NAGAD</option>
+        <option value="binance">BINANCE</option>
+      </select>
+      <input id="account" placeholder="আপনার অ্যাকাউন্ট / নম্বর" />
+
+      <div class="row">
+        <button id="withdraw" class="secondary">Withdraw Request</button>
+      </div>
+
+      <div id="msg" class="note"></div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp; if (tg) tg.expand();
+
+    // try to find Monetag callable function from data-sdk
+    const sdkName = (() => {
+      const scripts = document.getElementsByTagName('script');
+      for (const s of scripts) {
+        const v = s.getAttribute('data-sdk');
+        if (v) return v; // e.g., show_9715383
+      }
+    
